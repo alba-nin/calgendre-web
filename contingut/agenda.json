@@ -8,5 +8,39 @@
     "inscripcio": "",
     "places": "Entrada lliure",
     "destacat": true
+  },
+  {
+    "data": "2026-12-06",
+    "hora": "12:30 h",
+    "tipus": "Concert",
+    "titol": "Concert de Negre",
+    "text": "Grup mallorquí de synth-pop i pop-rock en català.",
+    "inscripcio": "",
+    "places": "Entrada lliure",
+    "destacat": false,
+    "imatge": "img/agenda/negre.jpg",
+    "instagram": "negregrup"
+  },
+  {
+    "data": "2026-12-13",
+    "hora": "12 h",
+    "tipus": "Presentació",
+    "titol": "«El paisaje es un grito», d'Eduardo Ruiz Sosa",
+    "text": "Presentació del llibre. L'autor dialogarà amb Anna Tomàs.",
+    "inscripcio": "",
+    "places": "Entrada lliure",
+    "destacat": false,
+    "imatge": "img/agenda/el-paisaje-es-un-grito.jpg"
+  },
+  {
+    "data": "2026-12-17",
+    "hora": "19 h",
+    "tipus": "Presentació",
+    "titol": "«Tuvalu», de Hans Geilinger",
+    "text": "Presentació del llibre.",
+    "inscripcio": "",
+    "places": "Entrada lliure",
+    "destacat": false,
+    "imatge": "img/agenda/tuvalu.jpg"
   }
 ]
