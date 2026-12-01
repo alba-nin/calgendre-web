@@ -78,6 +78,9 @@ Obre `contingut/agenda.json` → llapis ✎. Cada activitat és un bloc entre `{
 - **data**: sempre així: `"any-mes-dia"` → `"2026-12-12"`.
 - **inscripcio**: `""` (entrada lliure) · `"whatsapp"` (botó que obre WhatsApp) · o un enllaç `"https://…"` a un formulari.
 - **destacat**: `true` = es pinta en lila (actes especials) · `false` = normal. **Sense cometes.**
+- **imatge** (opcional): una portada o foto per a l'acte, per exemple `"imatge": "img/agenda/tuvalu.jpg"`. Primer puja la imatge a la carpeta `img/agenda/` (Add file → Upload files). Si no n'hi ha, no posis aquesta línia.
+- **instagram** (opcional): l'Instagram del grup o de l'autor, sense @. Per exemple `"instagram": "negregrup"`. Surt un enllaç a sota del text.
+- **Colors segons el tipus:** el color de l'acte surt sol del camp `tipus`. Si hi ha la paraula *concert*, *música* o *recital*, surt teula. Si hi ha *presentació*, marró. Si hi ha *club*, verd oliva. Si hi ha *curs* o *taller*, blau petroli. Si `destacat` és `true`, sempre lila. La resta, ocre.
 - L'**últim** bloc **no** porta coma després de `}`.
 - Les activitats passades s'amaguen soles: no cal esborrar-les.
 
