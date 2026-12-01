@@ -32,31 +32,68 @@
     "preu": ""
   },
   "carta": {
-    "proximament": true,
+    "proximament": false,
     "subtitol": "Curta, de proximitat i feta amb calma.",
     "seccions": [
       {
-        "titol": "Cafès i infusions",
+        "titol": "Cafès",
         "productes": [
           {
             "nom": "Cafè sol",
-            "preu": ""
+            "preu": "1,20"
           },
           {
             "nom": "Tallat",
-            "preu": ""
+            "preu": "1,30"
           },
           {
             "nom": "Cafè amb llet",
-            "preu": ""
+            "preu": "1,50"
           },
           {
-            "nom": "Te i infusions",
-            "preu": ""
+            "nom": "Cigaló",
+            "preu": "2"
           },
           {
-            "nom": "Xocolata desfeta",
-            "preu": ""
+            "nom": "Cacaolat",
+            "preu": "2,50"
+          }
+        ]
+      },
+      {
+        "titol": "Begudes",
+        "productes": [
+          {
+            "nom": "Aigua",
+            "preu": "1,50"
+          },
+          {
+            "nom": "Refrescos",
+            "preu": "2,30"
+          },
+          {
+            "nom": "Quinto / canya",
+            "preu": "1,90"
+          },
+          {
+            "nom": "Copa de cervesa",
+            "preu": "2,30"
+          },
+          {
+            "nom": "Cervesa 0,0",
+            "preu": "2,50"
+          },
+          {
+            "nom": "B-Lemon (clara)",
+            "preu": "2,50"
+          },
+          {
+            "nom": "Voll-Damm / 1906",
+            "preu": "2,80"
+          },
+          {
+            "nom": "Copa de vi / cava",
+            "preu": "2,50"
           }
         ]
       },
@@ -64,45 +101,20 @@
         "titol": "L'hora del vermut",
         "productes": [
           {
-            "nom": "Vermut de la casa",
-            "preu": ""
+            "nom": "Vermut",
+            "preu": "3"
           },
           {
-            "nom": "Copa de vi del Penedès",
-            "preu": ""
+            "nom": "Patates",
+            "preu": "2,50"
           },
           {
-            "nom": "Cava",
-            "preu": ""
+            "nom": "Olives variades",
+            "preu": "2,60"
           },
           {
-            "nom": "Olives i patates",
-            "preu": ""
-          },
-          {
-            "nom": "Gildes",
-            "preu": ""
-          }
-        ]
-      },
-      {
-        "titol": "Per picar",
-        "productes": [
-          {
-            "nom": "Coca del dia",
-            "preu": ""
-          },
-          {
-            "nom": "Pastís casolà",
-            "preu": ""
-          },
-          {
-            "nom": "Torrades",
-            "preu": ""
-          },
-          {
-            "nom": "Taula de formatges",
-            "preu": ""
+            "nom": "Cloïsses, musclos i navalles",
+            "preu": "6"
           }
         ]
       }
