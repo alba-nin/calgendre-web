@@ -53,10 +53,6 @@
           {
             "nom": "Cigaló",
             "preu": "2"
-          },
-          {
-            "nom": "Cacaolat",
-            "preu": "2,50"
           }
         ]
       },
@@ -94,6 +90,10 @@
           {
             "nom": "Copa de vi / cava",
             "preu": "2,50"
+          },
+          {
+            "nom": "Cacaolat",
+            "preu": "2,50"
           }
         ]
       },
@@ -120,7 +120,7 @@
       }
     ]
   },
-  "amics": {
+"amics": {
     "titol": "Fes-te Amic de Cal Gendre",
     "text": "Una quota de 5, 10, 20 o 50 € al mes: el 80 % es converteix en saldo per gastar en llibres i el 20 % dona suport a la llibreria. A més, un 5 % de descompte en llibres i, segons la quota, descomptes en activitats i al bar, una sorpresa anual i un sopar literari. El saldo no caduca mai."
   },
