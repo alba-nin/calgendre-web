@@ -40,28 +40,30 @@
   .dia.fora{color:#bba893}
   .dia.tancat{color:#a8957f}
   .dia.avui{outline:1px solid var(--marro);outline-offset:-3px}
-  .dia.ev{background:var(--marro);color:var(--crema)}
-  .dia.ev.esp{background:var(--lila)}
+  .dia.ev{background:var(--c,var(--marro));color:#fff}
   .dia.ev:hover{filter:brightness(1.15)}
   .dia.sel{box-shadow:0 0 0 3px var(--tinta) inset}
   .dia .punts{position:absolute;bottom:12%;display:flex;gap:3px}
   .dia .punts i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.85}
   .dia:not(.ev){cursor:default}
   .llegenda{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#6d4a2d;margin-top:14px}
-  .llegenda span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--marro)}
-  .llegenda .l2::before{background:var(--lila)}
+  .llegenda span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c,var(--marro))}
   .llegenda .l3::before{background:none;outline:1px solid var(--marro)}
 
   .detall h2{font-size:32px;color:var(--marro);margin-bottom:14px}
   .acte{background:var(--paper);border-left:6px solid var(--marro);padding:18px 20px;margin-bottom:14px}
-  .acte.lila{border-left-color:var(--lila)}
+  .acte{border-left-color:var(--c,var(--marro))}
   .acte .tipus{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--marro);color:var(--crema);padding:2px 8px}
-  .acte.lila .tipus{background:var(--lila)}
+  .acte .tipus{background:var(--c,var(--marro))}
+  .ig-acte{font-size:15px;color:var(--c,var(--marro));text-decoration:underline}
   .acte h3{font-size:25px;margin:8px 0 4px}
   .acte .quan{font-size:15px;color:#6d4a2d;margin-bottom:6px}
   .acte p{font-size:16px}
   .acte .peu{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
   .acte .places{font-size:13px;color:#6d4a2d}
+  .acte .portada{float:right;width:96px;margin:0 0 10px 18px;box-shadow:0 4px 12px rgba(59,29,7,.25)}
+  .acte .peu{clear:both}
+  @media (max-width:600px){ .acte .portada{width:66px;margin-left:12px} }
   .boto{display:inline-block;text-decoration:none;background:var(--marro);color:var(--crema);border:1px solid var(--marro);padding:10px 16px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
   .boto:hover{background:var(--lila);border-color:var(--lila);color:#fff}
   .boto.buit{background:transparent;color:var(--marro);font-style:normal}
@@ -114,7 +116,7 @@
       </div>
       <div class="setmana"><div>dl</div><div>dt</div><div>dc</div><div>dj</div><div>dv</div><div>ds</div><div>dg</div></div>
       <div class="dies" id="dies"></div>
-      <div class="llegenda"><span>Activitat</span><span class="l2">Acte especial</span><span class="l3">Avui</span></div>
+      <div class="llegenda" id="llegenda"><span class="l3">Avui</span></div>
     </div>
     <div class="detall" id="detall" aria-live="polite"></div>
   </div>
@@ -183,10 +185,11 @@ CONTINGUT.then(CG=>{
   }
   function targeta(a){
     const d=dataDe(a.data);
-    return `<article class="acte${a.destacat?" lila":""}"><span class="tipus">${esc(a.tipus)}</span>
+    return `<article class="acte${a.destacat?" lila":""}" style="--c:${categoriaActe(a).color}">${a.imatge?`<img class="portada" src="${esc(a.imatge)}" alt="${esc(a.titol)}" onerror="this.remove()">`:""}<span class="tipus">${esc(a.tipus)}</span>
       <h3>${esc(a.titol)}</h3>
       <div class="quan">${DIES[d.getDay()]} ${d.getDate()} ${de(MESOS[d.getMonth()])}${a.hora?" · "+esc(a.hora):""}</div>
       <p>${fmt(a.text)}</p>
+      ${extresActe(a)}
       <div class="peu">${boto(a)}<a class="boto buit" href="${esc(gcal(a))}" target="_blank" rel="noopener">📅 Afegeix al meu calendari</a>${a.places?`<span class="places">${esc(a.places)}</span>`:""}</div></article>`;
   }
 
@@ -195,6 +198,11 @@ CONTINGUT.then(CG=>{
   vist=new Date(vist.getFullYear(),vist.getMonth(),1);
   let triat=futurs.length?futurs[0].data:null;
 
+  function pintaLlegenda(){
+    const usades=new Set(AGENDA.map(a=>categoriaActe(a).clau));
+    const l=$("llegenda"); if(!l) return;
+    l.innerHTML=CATEGORIES_AGENDA.filter(c=>usades.has(c.clau)).map(c=>`<span style="--c:${c.color}">${esc(c.nom)}</span>`).join("")+'<span class="l3">Avui</span>';
+  }
   function pintaMes(){
     $("mes").textContent=`${MESOS[vist.getMonth()]} ${vist.getFullYear()}`;
     const primer=(vist.getDay()+6)%7, inici=new Date(vist); inici.setDate(1-primer);
@@ -206,7 +214,7 @@ CONTINGUT.then(CG=>{
       const cls=["dia",fora?"fora":"",ev.length?"ev":"",ev.some(e=>e.destacat)?"esp":"",
         +d===+avui?"avui":"",k===triat?"sel":"",TANCAT.includes(d.getDay())&&!ev.length?"tancat":""].filter(Boolean).join(" ");
       const etiqueta=`${d.getDate()} ${de(MESOS[d.getMonth()])}`+(ev.length?`: ${ev.map(e=>e.titol).join(", ")}`:"");
-      html+=`<button class="${cls}" data-k="${k}" aria-label="${esc(etiqueta)}" ${ev.length?"":'tabindex="-1"'}>${d.getDate()}${ev.length?`<span class="punts">${ev.map(()=>"<i></i>").join("")}</span>`:""}</button>`;
+      html+=`<button class="${cls}"${ev.length?` style="--c:${categoriaActe(ev.find(e=>e.destacat)||ev[0]).color}"`:""} data-k="${k}" aria-label="${esc(etiqueta)}" ${ev.length?"":'tabindex="-1"'}>${d.getDate()}${ev.length?`<span class="punts">${ev.map(()=>"<i></i>").join("")}</span>`:""}</button>`;
     }
     $("dies").innerHTML=html;
   }
@@ -230,7 +238,7 @@ CONTINGUT.then(CG=>{
     ? futurs.map(a=>{const d=dataDe(a.data);return `<div class="fila"><div class="data"><b>${d.getDate()}</b><small>${CURTS[d.getMonth()]}</small></div>${targeta(a)}</div>`}).join("")
     : `<p class="buit">Aviat anunciarem noves activitats.</p>`;
 
-  pintaMes(); pintaDetall();
+  pintaLlegenda(); pintaMes(); pintaDetall();
 });
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "455e035850c540fda3e68fe084eb7fec"}'></script><!-- End Cloudflare Web Analytics -->

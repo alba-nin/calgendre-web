@@ -64,6 +64,24 @@
   }
 
   window.esc = esc;
+  // Colors de l'agenda segons el tipus d'acte
+  const CATEGORIES = [
+    { clau: "especial",    nom: "Acte especial",      color: "#9b55b8" },
+    { clau: "musica",      nom: "Música",             color: "#a8432a", paraules: ["music", "concert", "recital"] },
+    { clau: "presentacio", nom: "Presentació",        color: "#5a2e0c", paraules: ["presenta", "llibre", "autor", "lectura en veu"] },
+    { clau: "club",        nom: "Club de lectura",    color: "#5f6b2b", paraules: ["club"] },
+    { clau: "curs",        nom: "Curs i taller",      color: "#2c6175", paraules: ["curs", "taller", "formació"] },
+    { clau: "altres",      nom: "Altres",             color: "#8a5a2b" }
+  ];
+  const sensAccents = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  window.CATEGORIES_AGENDA = CATEGORIES;
+  window.categoriaActe = a => {
+    if (a.destacat) return CATEGORIES[0];
+    const t = sensAccents(a.tipus);
+    return CATEGORIES.find(c => c.paraules && c.paraules.some(p => t.includes(sensAccents(p)))) || CATEGORIES[CATEGORIES.length - 1];
+  };
+  window.extresActe = a => a.instagram
+    ? `<a class="ig-acte" href="https://www.instagram.com/${esc(String(a.instagram).replace(/^@/, ""))}/" target="_blank" rel="noopener">@${esc(String(a.instagram).replace(/^@/, ""))} a Instagram</a>` : "";
   window.fmt = fmt;
   window.CONTINGUT = Promise.all(["general", "inici", "agenda"].map(llegeix)).then(([general, inici, agenda]) => {
     const CG = { general: general || {}, inici: inici || {}, agenda: Array.isArray(agenda) ? agenda : [] };

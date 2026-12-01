@@ -127,10 +127,12 @@
   .acte{grid-template-columns:120px 1fr auto}
   .acte .accio{text-align:right}
   .acte .places{display:block;font-size:13px;color:#6d4a2d;margin-top:6px}
+  .acte .portada{float:right;width:78px;margin:0 0 8px 16px;box-shadow:0 4px 12px rgba(59,29,7,.25)}
   .boto.petit{padding:9px 14px;font-size:13px;border-color:var(--marro);color:var(--marro)}
   .boto.petit.ple{background:var(--marro);color:var(--crema)}
-  .acte.lila{border-left-color:var(--lila)}
-  .acte.lila .tipus{background:var(--lila)}
+  .acte{border-left-color:var(--c,var(--marro))}
+  .acte .tipus{background:var(--c,var(--marro))}
+  .ig-acte{display:inline-block;font-size:14px;color:var(--c,var(--marro));margin-top:4px;text-decoration:underline}
 
 
 
@@ -491,9 +493,9 @@
     cont.innerHTML="";
     futurs.slice(0,4).forEach(a=>{
       const d=new Date(a.data+"T00:00");
-      const el=document.createElement("article"); el.className="acte"+(a.destacat?" lila":"");
+      const el=document.createElement("article"); el.className="acte"+(a.destacat?" lila":""); el.style.setProperty("--c",categoriaActe(a).color);
       el.innerHTML=`<div class="data"><b>${d.getDate()}</b><small>${MESOS[d.getMonth()]}</small></div>
-        <div><span class="tipus">${esc(a.tipus)}</span><h3>${esc(a.titol)}</h3><p>${a.hora?esc(a.hora)+" · ":""}${fmt(a.text)}</p></div>
+        <div>${a.imatge?`<img class="portada" src="${esc(a.imatge)}" alt="${esc(a.titol)}" onerror="this.remove()">`:""}<span class="tipus">${esc(a.tipus)}</span><h3>${esc(a.titol)}</h3><p>${a.hora?esc(a.hora)+" · ":""}${fmt(a.text)}</p>${extresActe(a)}</div>
         <div class="accio">${botoInscripcio(a,d)}${a.places?`<span class="places">${esc(a.places)}</span>`:""}</div>`;
       cont.appendChild(el);
     });
